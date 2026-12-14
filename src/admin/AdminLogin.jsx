@@ -17,7 +17,7 @@ export default function AdminLogin() {
   const submit = (event) => {
     event.preventDefault()
     const submittedEmail = email.trim().toLowerCase()
-    if ((submittedEmail === ADMIN_EMAIL || submittedEmail === LEGACY_ADMIN_EMAIL) && password === ADMIN_PASSWORD) {
+    if ((submittedEmail === ADMIN_EMAIL || submittedEmail === LEGACY_ADMIN_EMAIL)  && password === ADMIN_PASSWORD ) {
       sessionStorage.setItem('rcw-admin-session', 'authenticated')
       navigate(location.state?.from || '/admin', { replace: true })
       return

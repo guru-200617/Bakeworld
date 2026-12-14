@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, ClipboardList, Package, Grid3X3, UserRound, MessageCircleMore, ChartNoAxesColumn, Settings, LogOut, ShoppingBag, IndianRupee, Clock3, ChevronRight, ChevronDown } from 'lucide-react'
+import { Package, ShoppingBag, IndianRupee, Clock3, ChevronRight, ChevronDown } from 'lucide-react'
 import { products } from '../data'
 export default function Dashboard(){
-  const navigate=useNavigate()
   const [orders,setOrders]=useState(()=>JSON.parse(localStorage.getItem('rcw-orders')||'[]'))
   useEffect(()=>{
     const refresh=()=>setOrders(JSON.parse(localStorage.getItem('rcw-orders')||'[]'))
@@ -11,28 +9,10 @@ export default function Dashboard(){
     window.addEventListener('focus',refresh)
     return ()=>{window.removeEventListener('storage',refresh);window.removeEventListener('focus',refresh)}
   },[])
-  const logout=()=>{sessionStorage.removeItem('rcw-admin-session');navigate('/admin/login',{replace:true})}
   const totalSales=orders.reduce((sum,order)=>sum+Number(order.total||0),0)
   const pendingOrders=orders.filter(order=>order.status==='Pending').length
   const rows=orders.slice(0,4)
-  const navItems=[
-    [LayoutDashboard,'Dashboard','/admin',false],
-    [ClipboardList,'Orders','/admin/orders',true],
-    [Package,'Products','/admin/products',false],
-    [Grid3X3,'Categories','/admin/products',false],
-    [UserRound,'Customers','/admin',false],
-    [MessageCircleMore,'Reviews','/admin',false],
-    [ChartNoAxesColumn,'Reports','/admin',false],
-    [Settings,'Settings','/admin',false]
-  ]
-  return <div className="admin-dashboard">
-    <aside className="admin-sidebar">
-      <nav>
-        {navItems.map(([Icon,label,to,hasArrow])=><Link className={label==='Dashboard'?'admin-nav-item active':'admin-nav-item'} to={to} key={label}><Icon/><span>{label}</span>{hasArrow&&<ChevronRight className="admin-nav-arrow"/>}</Link>)}
-      </nav>
-      <button type="button" className="admin-nav-item admin-logout-item" onClick={logout}><LogOut/><span>Logout</span></button>
-    </aside>
-    <main className="admin-content">
+  return <div className="admin-content">
       <h1 className="admin-title">ADMIN DASHBOARD OVERVIEW</h1>
       <div className="admin-overview">
         <section className="admin-stat-grid">
@@ -57,6 +37,5 @@ export default function Dashboard(){
           </article>
         </section>
       </div>
-    </main>
   </div>
 }
